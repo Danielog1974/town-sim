@@ -1,6 +1,20 @@
 {
   "name": "warm-painted-diorama",
-  "reference": "art/reference/sample-diorama.png",
-  "prompt_template": "A single {name} building for a cozy medieval fantasy town-building game. {description}. Isometric 3/4 top-down view at a fixed 30-degree camera angle, building sits on a square {footprint} stone-and-grass base tile, whole building fully visible and centered. Hand-painted stylized game art, warm soft sunlight from the upper left, terracotta red clay tile roofs, cream plaster walls with dark brown timber framing, mossy grey stone, small flowers and plants, clean crisp edges, rich detail. Plain pure white background, no other objects, no text, no characters.",
-  "negative": "photo, realistic, blurry, text, watermark, multiple buildings, cropped, perspective distortion"
+  "reference": [
+    "art/reference/sample-diorama.png",
+    "art/reference/ref-85c7b925.png",
+    "art/reference/ref-dd66983e.png",
+    "art/reference/ref-3aabfeda.png"
+  ],
+  "prompt_template": "A single {name} building for a cozy medieval fantasy town-building game. {description}. Isometric 3/4 top-down view at a fixed 30-degree camera angle, building sits on a square {footprint} stone-and-grass base tile, whole building fully visible and centered. Hand-painted cel-shaded isometric game art with crisp clean edges and slight pixel-art crispness, warm soft sunlight from the upper left, terracotta red clay tile roofs, cream plaster walls with dark brown timber framing, chunky mossy grey stone blocks, yellow-green mossy grass, small flowers and plants, clean crisp edges, rich detail. Plain pure white background, no other objects, no text, no characters.",
+  "negative": "photo, realistic, blurry, text, watermark, multiple buildings, cropped, perspective distortion",
+  "style_notes": [
+    "True isometric 3/4 view, cube-cut diorama, crisp clean edges, slight pixel-art crispness",
+    "Flat cel-painted shading with soft warm light from upper left, minimal gradients",
+    "Terracotta/orange-red tile roofs with dormers and chimneys; cream plaster with dark brown timber framing; mossy grey stone",
+    "Yellow-green mossy grass tops; cut sides show a thin red-brown soil layer over chunky grey stone blocks",
+    "Cobblestone paths of large pale beige slabs; stone stairs; teal-blue water with white foam",
+    "Muted teal and dark slate backdrop tones, soft white clouds",
+    "Rich small props: crates, barrels, flower pots, benches, signs"
+  ]
 }
