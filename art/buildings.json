@@ -1,0 +1,5 @@
+[
+  { "id": "cottage",    "name": "small cottage",  "footprint": "1x1", "description": "a cozy two-story half-timbered cottage with a chimney and flower boxes" },
+  { "id": "bakery",     "name": "bakery",         "footprint": "2x2", "description": "a bakery with a striped awning, bread display and a round sign" },
+  { "id": "watchtower", "name": "watch tower",    "footprint": "1x1", "description": "a tall stone tower with a pointed red roof and small windows" }
+]

@@ -1,0 +1,6 @@
+{
+  "name": "warm-painted-diorama",
+  "reference": "art/reference/sample-diorama.png",
+  "prompt_template": "A single {name} building for a cozy medieval fantasy town-building game. {description}. Isometric 3/4 top-down view at a fixed 30-degree camera angle, building sits on a square {footprint} stone-and-grass base tile, whole building fully visible and centered. Hand-painted stylized game art, warm soft sunlight from the upper left, terracotta red clay tile roofs, cream plaster walls with dark brown timber framing, mossy grey stone, small flowers and plants, clean crisp edges, rich detail. Plain pure white background, no other objects, no text, no characters.",
+  "negative": "photo, realistic, blurry, text, watermark, multiple buildings, cropped, perspective distortion"
+}
