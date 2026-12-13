@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Town Sim · 애니메이션 테스트</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: linear-gradient(#cfe8f3, #f6efe2); }
+      canvas { display: block; }
+      #hud { position: fixed; top: 12px; left: 12px; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.75);
+        font: 13px/1.5 system-ui, sans-serif; color: #234; }
+      #hud a { color: #2a6; }
+    </style>
+  </head>
+  <body>
+    <div id="hud">애니메이션 테스트 · 폭포와 강물 <label><input type="checkbox" id="on" checked> 움직임</label> · <a href="/">3D 프로토타입</a></div>
+    <script type="module" src="/src/anim.js"></script>
+  </body>
+</html>
