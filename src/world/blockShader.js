@@ -8,8 +8,21 @@ export const BLOCK_ANIM = {
   water: [470, 468, 845, 935],
 };
 
+// 그림 파일이 2배 해상도여도 위치 계산은 항상 이 기준 크기로 한다
+export const BLOCK_SIZE = { w: 880, h: 1168 };
+
+// 그림을 선명하게 보여주기 위한 설정 (축소 시 뭉개짐 줄이기)
+export function prepareBlockTexture(tex, renderer) {
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  tex.needsUpdate = true;
+  return tex;
+}
+
 export function makeBlockMaterial(tex, anim = BLOCK_ANIM) {
-  const W = tex.image.width, H = tex.image.height;
+  const W = BLOCK_SIZE.w, H = BLOCK_SIZE.h;
   return new THREE.ShaderMaterial({
     transparent: true,
     depthTest: false,
@@ -28,7 +41,8 @@ export function makeBlockMaterial(tex, anim = BLOCK_ANIM) {
       uniform sampler2D map; uniform vec2 size; uniform float time; uniform float amount; uniform float highlight;
       uniform vec4 fall1; uniform vec4 fall2; uniform vec4 water;
       varying vec2 vUv;
-      vec4 px(vec2 p){ return texture2D(map, vec2(p.x / size.x, 1. - p.y / size.y)); }
+      // -0.6: 축소해서 볼 때 한 단계 더 선명한 그림을 쓰도록 하는 값
+      vec4 px(vec2 p){ return texture2D(map, vec2(p.x / size.x, 1. - p.y / size.y), -0.6); }
       float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
         return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }

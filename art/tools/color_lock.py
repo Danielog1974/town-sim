@@ -28,7 +28,9 @@ def match_channel(src, ref):
     return np.interp(np.arange(256), sv, np.interp(sq, rq, rv))
 
 
-def color_lock(ref_path, in_path, out_path):
+def color_lock(ref_path, in_path, out_path, soft_mix=None):
+    # soft_mix=0 이면 색만 맞추고 선은 그대로 둔다 (선명한 2배 그림용)
+    soft_mix = SOFT_MIX if soft_mix is None else soft_mix
     ref, src = load(ref_path), load(in_path)
     mr, ms = content_mask(ref), content_mask(src)
     out = src.copy()
@@ -37,7 +39,7 @@ def color_lock(ref_path, in_path, out_path):
         out[..., c] = lut[np.clip(src[..., c].round().astype(int), 0, 255)]
     rgb = Image.fromarray(np.clip(out[..., :3], 0, 255).astype(np.uint8))
     blur = np.asarray(rgb.filter(ImageFilter.GaussianBlur(SOFT_RADIUS))).astype(float)
-    out[..., :3] = out[..., :3] * (1 - SOFT_MIX) + blur * SOFT_MIX
+    out[..., :3] = out[..., :3] * (1 - soft_mix) + blur * soft_mix
     Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), 'RGBA').save(out_path)
 
 
