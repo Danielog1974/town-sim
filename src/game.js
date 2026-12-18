@@ -1,6 +1,6 @@
 // 블록 그림을 아이소메트릭 격자 위에 배치하는 게임 적용 테스트
 import * as THREE from 'three';
-import { makeBlockMaterial } from './world/blockShader.js';
+import { makeBlockMaterial, prepareBlockTexture } from './world/blockShader.js';
 
 // 블록 그림의 바닥 기준점(880x1168 그림 안의 픽셀): 바닥 마름모 중심과 크기
 const IMG = { w: 880, h: 1168, cx: 437, cy: 769, halfW: 382, halfH: 221 };
@@ -27,10 +27,13 @@ function updateCamera() {
 const cellCenter = (i, j) => ({ x: (i - j) * IMG.halfW, y: (i + j) * IMG.halfH });
 
 const loader = new THREE.TextureLoader();
-const textures = {
-  house: await loader.loadAsync('/assets/diorama-block.png'),
-  inn: await loader.loadAsync('/assets/diorama-block-inn.png'),
+// 기본은 선명한 2배 해상도 그림. 주소 끝에 ?art=old 를 붙이면 예전 그림으로 비교해 볼 수 있다
+const OLD = new URLSearchParams(location.search).get('art') === 'old';
+const load = async (name) => {
+  const tex = await loader.loadAsync(OLD ? `/assets/${name}.png` : `/assets/hd/${name}.webp`);
+  return OLD ? tex : prepareBlockTexture(tex, renderer);
 };
+const textures = { house: await load('diorama-block'), inn: await load('diorama-block-inn') };
 
 // 빈 칸 표시용 마름모 선
 const diamond = (c, color, opacity) => {
@@ -114,7 +117,7 @@ window.addEventListener('pointerup', (e) => {
 });
 renderer.domElement.addEventListener('wheel', (e) => {
   e.preventDefault();
-  zoom = Math.min(1.2, Math.max(0.12, zoom * (e.deltaY < 0 ? 1.1 : 0.9)));
+  zoom = Math.min(2, Math.max(0.12, zoom * (e.deltaY < 0 ? 1.1 : 0.9)));
   updateCamera();
 }, { passive: false });
 window.addEventListener('resize', () => { renderer.setSize(window.innerWidth, window.innerHeight); updateCamera(); });

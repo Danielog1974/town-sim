@@ -7,9 +7,10 @@ document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
-const tex = await new THREE.TextureLoader().loadAsync('/assets/diorama-block.png');
+const tex = await new THREE.TextureLoader().loadAsync('/assets/hd/diorama-block.webp');
 tex.magFilter = THREE.LinearFilter;
-const W = tex.image.width, H = tex.image.height;
+tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+const W = 880, H = 1168; // 위치 계산 기준 크기 (그림 파일은 2배 해상도)
 
 // 그림 속 위치(픽셀): 폭포 두 줄기와 물이 있는 영역
 const mat = new THREE.ShaderMaterial({
