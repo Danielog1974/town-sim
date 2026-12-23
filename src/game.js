@@ -30,6 +30,7 @@ const loader = new THREE.TextureLoader();
 const textures = {
   house: await loader.loadAsync('/assets/diorama-block.png'),
   inn: await loader.loadAsync('/assets/diorama-block-inn.png'),
+  cafe: await loader.loadAsync('/assets/diorama-block-cafe.png'),
 };
 
 // 빈 칸 표시용 마름모 선
@@ -67,7 +68,7 @@ function setCell(cell, kind) {
 const at = (i, j) => cells.find((c) => c.i === i && c.j === j);
 setCell(at(1, 1), 'house');
 setCell(at(2, 1), 'inn');
-setCell(at(1, 2), 'inn');
+setCell(at(1, 2), 'cafe');
 setCell(at(2, 2), 'house');
 
 // 화면 좌표 → 격자 칸
